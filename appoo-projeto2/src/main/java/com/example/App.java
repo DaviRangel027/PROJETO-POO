@@ -4,6 +4,10 @@ import java.util.Scanner;
 
 public class App 
 {
+    private static final CrudDAO produtoDAO = new ProdutoDAO();
+    private static final CrudDAO categoriaDAO = new CategoriaDAO();
+    private static final CrudDAO marcaDAO = new MarcaDAO();
+
     public static void main( String[] args )
     {
         ConexaoBD.criarTabelas();
@@ -116,15 +120,15 @@ public class App
             case 1:
                 System.out.println("Digite o nome do Produto:");
                 nome = scanner.nextLine();
-                return ProdutoDAO.cadastrar(nome); 
+                return produtoDAO.cadastrar(nome); 
             case 2:
                 System.out.println("Digite o nome da Categoria:");
                 nome = scanner.nextLine();
-                return CategoriaDAO.cadastrar(nome); 
+                return categoriaDAO.cadastrar(nome); 
             case 3:
                 System.out.println("Digite o nome da Marca:");
                 nome = scanner.nextLine();
-                return MarcaDAO.cadastrar(nome); 
+                return marcaDAO.cadastrar(nome); 
             case 0:
                 return "Operação cancelada.";
             default:
@@ -154,11 +158,11 @@ public class App
 
         switch (tipo) {
             case 1:
-                return ProdutoDAO.excluirPorId(id); 
+                return produtoDAO.excluirPorId(id); 
             case 2:
-                return CategoriaDAO.excluirPorId(id); 
+                return categoriaDAO.excluirPorId(id); 
             case 3:
-                return MarcaDAO.excluirPorId(id); 
+                return marcaDAO.excluirPorId(id); 
             default:
                 return "Erro inesperado."; 
         }
@@ -186,11 +190,11 @@ public class App
 
         switch (tipo) {
             case 1:
-                return ProdutoDAO.exibirPorId(id); 
+                return produtoDAO.exibirPorId(id); 
             case 2:
-                return CategoriaDAO.exibirPorId(id); 
+                return categoriaDAO.exibirPorId(id); 
             case 3:
-                return MarcaDAO.exibirPorId(id); 
+                return marcaDAO.exibirPorId(id); 
             default:
                 return "Erro inesperado.";
         }
@@ -219,15 +223,15 @@ public class App
 
         switch (tipo) {
             case 1:
-                dadosAtuais = ProdutoDAO.exibirPorId(id);
+                dadosAtuais = produtoDAO.exibirPorId(id);
                 erroNaoEncontrado = "Nenhum produto";
                 break;
             case 2:
-                dadosAtuais = CategoriaDAO.exibirPorId(id);
+                dadosAtuais = categoriaDAO.exibirPorId(id);
                 erroNaoEncontrado = "Nenhuma categoria";
                 break;
             case 3:
-                dadosAtuais = MarcaDAO.exibirPorId(id);
+                dadosAtuais = marcaDAO.exibirPorId(id);
                 erroNaoEncontrado = "Nenhuma marca";
                 break;
             default:
@@ -245,11 +249,11 @@ public class App
 
         switch (tipo) {
             case 1:
-                return ProdutoDAO.alterar(id, novoNome); 
+                return produtoDAO.alterar(id, novoNome); 
             case 2:
-                return CategoriaDAO.alterar(id, novoNome); 
+                return categoriaDAO.alterar(id, novoNome); 
             case 3:
-                return MarcaDAO.alterar(id, novoNome); 
+                return marcaDAO.alterar(id, novoNome); 
             default:
                 return "Erro inesperado.";
         }
@@ -267,11 +271,11 @@ public class App
 
         switch (tipo) {
             case 1:
-                return ProdutoDAO.exibirTodos(); 
+                return produtoDAO.exibirTodos(); 
             case 2:
-                return CategoriaDAO.exibirTodos(); 
+                return categoriaDAO.exibirTodos(); 
             case 3:
-                return MarcaDAO.exibirTodos(); 
+                return marcaDAO.exibirTodos(); 
             case 0:
                 return "Operação cancelada.";
             default:

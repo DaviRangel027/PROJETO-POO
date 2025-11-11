@@ -6,10 +6,10 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-public class ProdutoDAO {
+public class ProdutoDAO implements CrudDAO {
 
     
-    public static String cadastrar(String nome) {
+    public String cadastrar(String nome) {
         String sql = "INSERT INTO Produto (nome) VALUES (?)";
 
         try (Connection conn = ConexaoBD.getConnection();
@@ -37,7 +37,7 @@ public class ProdutoDAO {
     }
 
     
-    public static String excluirPorId(int id) {
+    public String excluirPorId(int id) {
         String sql = "DELETE FROM Produto WHERE id = ?";
 
         try (Connection conn = ConexaoBD.getConnection();
@@ -56,7 +56,7 @@ public class ProdutoDAO {
     }
 
     
-    public static String exibirPorId(int id) {
+    public String exibirPorId(int id) {
         String sql = "SELECT id, nome FROM Produto WHERE id = ?";
 
         try (Connection conn = ConexaoBD.getConnection();
@@ -75,7 +75,7 @@ public class ProdutoDAO {
     }
 
     
-    public static String alterar(int id, String novoNome) {
+    public String alterar(int id, String novoNome) {
         String sql = "UPDATE Produto SET nome = ? WHERE id = ?";
 
         try (Connection conn = ConexaoBD.getConnection();
@@ -95,7 +95,7 @@ public class ProdutoDAO {
     }
 
     
-    public static String exibirTodos() {
+    public String exibirTodos() {
         String sql = "SELECT id, nome FROM Produto";
         StringBuilder sb = new StringBuilder(); 
 

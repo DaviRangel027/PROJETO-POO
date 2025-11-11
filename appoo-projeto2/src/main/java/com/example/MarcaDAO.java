@@ -6,10 +6,10 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-public class MarcaDAO {
+public class MarcaDAO implements CrudDAO {
 
     
-    public static String cadastrar(String nome) {
+    public String cadastrar(String nome) {
         String sql = "INSERT INTO Marca (nome) VALUES (?)";
         try (Connection conn = ConexaoBD.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
@@ -34,7 +34,7 @@ public class MarcaDAO {
     }
 
     
-    public static String excluirPorId(int id) {
+    public String excluirPorId(int id) {
         String sql = "DELETE FROM Marca WHERE id = ?";
         try (Connection conn = ConexaoBD.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -52,7 +52,7 @@ public class MarcaDAO {
     }
 
     
-    public static String exibirPorId(int id) {
+    public String exibirPorId(int id) {
         String sql = "SELECT id, nome FROM Marca WHERE id = ?";
         try (Connection conn = ConexaoBD.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -70,7 +70,7 @@ public class MarcaDAO {
     }
 
     
-    public static String alterar(int id, String novoNome) {
+    public String alterar(int id, String novoNome) {
         String sql = "UPDATE Marca SET nome = ? WHERE id = ?";
         try (Connection conn = ConexaoBD.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -89,7 +89,7 @@ public class MarcaDAO {
     }
 
     
-    public static String exibirTodos() {
+    public String exibirTodos() {
         String sql = "SELECT id, nome FROM Marca";
         StringBuilder sb = new StringBuilder(); 
 

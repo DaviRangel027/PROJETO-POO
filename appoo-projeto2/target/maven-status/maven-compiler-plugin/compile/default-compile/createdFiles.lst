@@ -1,0 +1,6 @@
+com\example\CrudDAO.class
+com\example\ProdutoDAO.class
+com\example\ConexaoBD.class
+com\example\MarcaDAO.class
+com\example\CategoriaDAO.class
+com\example\App.class
